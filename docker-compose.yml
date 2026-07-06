@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER:-bayse}
+      POSTGRES_PASSWORD: ${DB_PASS:-bayse}
+      POSTGRES_DB: ${DB_NAME:-bayse_alerter}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-bayse} -d ${DB_NAME:-bayse_alerter}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PORT: ${PORT:-3000}
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-bayse}
+      DB_PASS: ${DB_PASS:-bayse}
+      DB_NAME: ${DB_NAME:-bayse_alerter}
+      POLL_INTERVAL: ${POLL_INTERVAL:-15}
+      BAYSE_PUBLIC_KEY: ${BAYSE_PUBLIC_KEY:?set BAYSE_PUBLIC_KEY in your .env}
+      BAYSE_API_URL: ${BAYSE_API_URL:-https://relay.bayse.markets/v1}
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+
+volumes:
+  pgdata:
