@@ -188,17 +188,6 @@ Two layers, so a duplicate can't slip through:
   (e.g. a rule submitted with `"yes"` is persisted as `"Yes"`), so price lookups line up.
 - The `/rules` endpoint is **unauthenticated** — the `X-Public-Key` is only for calling Bayse.
 
-## What I'd add with more time
-
-- **Auth on `/rules`** (a shared secret / API key middleware) so rule creation isn't open.
-- **Cooldown / hysteresis** to avoid rapid re-fires when a price oscillates around a threshold.
-- **Bayse price-history endpoint** as an alternative source for percent-move baselines (vs. relying
-  on locally recorded samples), plus backfill on startup.
-- **Rule management endpoints** (list / disable / delete) and pagination.
-- **Metrics & structured tracing** on poll ticks and fires; a dead-letter path for repeated Bayse
-  failures.
-- **Notification sinks** (webhook/email) beyond persisting the alert row.
-
 ```
 
 ```
