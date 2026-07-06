@@ -13,7 +13,6 @@ triggered state, never again while it holds.
 - [Design decisions](#design-decisions)
 - [Once-only firing guarantee](#once-only-firing-guarantee)
 - [Assumptions](#assumptions)
-- [What I'd add with more time](#what-id-add-with-more-time)
 
 ## How it works
 
@@ -187,7 +186,3 @@ Two layers, so a duplicate can't slip through:
 - **Outcome labels are matched case-insensitively** and stored in the API's canonical form
   (e.g. a rule submitted with `"yes"` is persisted as `"Yes"`), so price lookups line up.
 - The `/rules` endpoint is **unauthenticated** — the `X-Public-Key` is only for calling Bayse.
-
-```
-
-```
